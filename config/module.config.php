@@ -32,6 +32,7 @@ return [
             Sender\SMS\Twilio::class                       => Factory\Sender\SMS\TwilioFactory::class,
             Sender\SMS\PayamakYab::class                   => Factory\Sender\SMS\PayamakYabFactory::class,
             Sender\SMS\KaveNegar::class                    => Factory\Sender\SMS\KaveNegarFactory::class,
+            Sender\SMS\FarazSms::class                     => Factory\Sender\SMS\FarazSmsFactory::class,
             Sender\Push\Fcm::class                         => Factory\Sender\Push\FcmFactory::class,
             Sender\Push\Apns::class                        => Factory\Sender\Push\ApnsFactory::class,
             Handler\InstallerHandler::class                => Factory\Handler\InstallerHandlerFactory::class,

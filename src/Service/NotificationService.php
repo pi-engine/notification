@@ -10,6 +10,7 @@ use Pi\Notification\Sender\Mail\PhpMail;
 use Pi\Notification\Sender\Mail\SymfonyMail;
 use Pi\Notification\Sender\Push\Apns;
 use Pi\Notification\Sender\Push\Fcm;
+use Pi\Notification\Sender\SMS\FarazSms;
 use Pi\Notification\Sender\SMS\KaveNegar;
 use Pi\Notification\Sender\SMS\PayamakYab;
 use Pi\Notification\Sender\SMS\Twilio;
@@ -47,6 +48,9 @@ class NotificationService implements ServiceInterface
     /** @var KaveNegar */
     protected KaveNegar $kaveNegarSender;
 
+    /** @var FarazSms */
+    protected FarazSms $farazSmsSender;
+
     /* @var array */
     protected array $config;
 
@@ -70,6 +74,7 @@ class NotificationService implements ServiceInterface
      * @param Twilio                          $twilioSender
      * @param PayamakYab                      $payamakYabSender
      * @param KaveNegar                       $kaveNegarSender
+     * @param FarazSms                        $farazSmsSender
      * @param                                 $config
      */
     public function __construct(
@@ -83,6 +88,7 @@ class NotificationService implements ServiceInterface
         Twilio                          $twilioSender,
         PayamakYab                      $payamakYabSender,
         KaveNegar                       $kaveNegarSender,
+        FarazSms                        $farazSmsSender,
                                         $config
     ) {
         $this->notificationRepository = $notificationRepository;
@@ -95,6 +101,7 @@ class NotificationService implements ServiceInterface
         $this->twilioSender           = $twilioSender;
         $this->payamakYabSender       = $payamakYabSender;
         $this->kaveNegarSender        = $kaveNegarSender;
+        $this->farazSmsSender         = $farazSmsSender;
         $this->config                 = $config;
     }
 
@@ -380,6 +387,10 @@ class NotificationService implements ServiceInterface
 
             case 'kavenegar':
                 $this->kaveNegarSender->send($this->config['sms'], $smsParams);
+                break;
+
+            case 'farazsms':
+                $this->farazSmsSender->send($this->config['sms'], $smsParams);
                 break;
         }
     }

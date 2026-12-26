@@ -10,6 +10,7 @@ use Pi\Notification\Sender\Mail\PhpMail;
 use Pi\Notification\Sender\Mail\SymfonyMail;
 use Pi\Notification\Sender\Push\Apns;
 use Pi\Notification\Sender\Push\Fcm;
+use Pi\Notification\Sender\SMS\FarazSms;
 use Pi\Notification\Sender\SMS\KaveNegar;
 use Pi\Notification\Sender\SMS\PayamakYab;
 use Pi\Notification\Sender\SMS\Twilio;
@@ -45,6 +46,7 @@ class NotificationServiceFactory implements FactoryInterface
             $container->get(Twilio::class),
             $container->get(PayamakYab::class),
             $container->get(KaveNegar::class),
+            $container->get(FarazSms::class),
             $config['notification']
         );
     }

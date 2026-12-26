@@ -46,7 +46,14 @@ return [
                 'encoding' => 'utf-8',
             ],
         ],
-        'sms'      => [],
+        'sms'      => [
+            'farazsms' => [
+                'url'           => 'https://api.farazsms.com',
+                'api_key'       => 'XXX',
+                'line_number'   => 'XXX',
+                'number_format' => 'english',
+            ],
+        ],
         'push'     => [
             'fcm'  => [
                 'setting' => [
